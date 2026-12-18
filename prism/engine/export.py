@@ -22,9 +22,7 @@ def export_state_dict(model, path: str | Path, prefix: str = "") -> int:
         if prefix and not name.startswith(prefix):
             continue
         key = name[len(prefix) :] if prefix else name
-        tensors[key] = np.ascontiguousarray(
-            parameter.detach().cpu().numpy(), dtype=np.float32
-        )
+        tensors[key] = np.ascontiguousarray(parameter.detach().cpu().numpy(), dtype=np.float32)
     _C.save_weights(str(path), tensors)
     return len(tensors)
 

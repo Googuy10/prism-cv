@@ -30,9 +30,7 @@ def test_iou_matrix_matches_pairwise():
         function = _C.giou if generalized else _C.iou
         for i in range(5):
             for j in range(17):
-                assert matrix[i, j] == pytest.approx(
-                    function(boxes[i], boxes[j]), abs=1e-5
-                )
+                assert matrix[i, j] == pytest.approx(function(boxes[i], boxes[j]), abs=1e-5)
 
 
 def test_topk_and_softmax():
@@ -45,9 +43,7 @@ def test_topk_and_softmax():
 
 
 def test_nms():
-    boxes = np.array(
-        [[0, 0, 2, 2], [1, 1, 3, 3], [10, 10, 12, 12]], dtype=np.float32
-    )
+    boxes = np.array([[0, 0, 2, 2], [1, 1, 3, 3], [10, 10, 12, 12]], dtype=np.float32)
     scores = np.array([0.9, 0.8, 0.1], dtype=np.float32)
     assert _C.nms(boxes, scores, 0.1) == [0, 2]
 

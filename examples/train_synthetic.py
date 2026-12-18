@@ -35,9 +35,7 @@ def main() -> None:
     args = parse_args()
     torch.manual_seed(args.seed)
 
-    dataset = SyntheticShapes(
-        num_samples=args.samples, image_size=args.image_size, seed=args.seed
-    )
+    dataset = SyntheticShapes(num_samples=args.samples, image_size=args.image_size, seed=args.seed)
     loader = DataLoader(
         dataset,
         batch_size=args.batch_size,
@@ -63,20 +61,15 @@ def main() -> None:
             for key, value in losses.items():
                 totals[key] += float(value.detach())
         batches = max(len(loader), 1)
-        summary = " ".join(
-            f"{key}={value / batches:.4f}" for key, value in totals.items()
-        )
+        summary = " ".join(f"{key}={value / batches:.4f}" for key, value in totals.items())
         print(
-            f"epoch {epoch:02d}/{args.epochs}  {summary}  "
-            f"({time.time() - started:.1f}s)",
+            f"epoch {epoch:02d}/{args.epochs}  {summary}  " f"({time.time() - started:.1f}s)",
             flush=True,
         )
 
     if args.save is not None:
         args.save.parent.mkdir(parents=True, exist_ok=True)
-        torch.save(
-            {"model": model.state_dict(), "config": vars(args)}, args.save
-        )
+        torch.save({"model": model.state_dict(), "config": vars(args)}, args.save)
         print(f"saved checkpoint to {args.save}")
 
 

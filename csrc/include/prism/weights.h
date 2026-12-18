@@ -17,8 +17,7 @@ struct NamedTensor {
 /// The format is little-endian and self-describing: 8-byte magic, a version
 /// field, the tensor count, and for every tensor its name, rank, shape and
 /// payload. A trailing checksum detects truncated or corrupted files.
-void save_weights(const std::string& path,
-                  const std::vector<NamedTensor>& tensors);
+void save_weights(const std::string& path, const std::vector<NamedTensor>& tensors);
 
 /// Load a weight file. Throws std::runtime_error on malformed input.
 std::vector<NamedTensor> load_weights(const std::string& path);

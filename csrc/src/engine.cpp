@@ -17,8 +17,7 @@ void relu_inplace(Tensor& x) {
 
 // Naive but correct 2D convolution with zero padding. Written out explicitly
 // to make the data layout (CHW weights as [out, in, kh, kw]) unambiguous.
-Tensor conv2d(const Tensor& x, const Tensor& w, const Tensor& b, int stride,
-              int pad) {
+Tensor conv2d(const Tensor& x, const Tensor& w, const Tensor& b, int stride, int pad) {
     const int c = static_cast<int>(x.shape()[0]);
     const int h = static_cast<int>(x.shape()[1]);
     const int width = static_cast<int>(x.shape()[2]);
@@ -42,17 +41,14 @@ Tensor conv2d(const Tensor& x, const Tensor& w, const Tensor& b, int stride,
                             const int ix = ox * stride + kx - pad;
                             if (ix < 0 || ix >= width) continue;
                             const std::size_t wi =
-                                (static_cast<std::size_t>(o) * c + ic) * kh * kw +
-                                ky * kw + kx;
+                                (static_cast<std::size_t>(o) * c + ic) * kh * kw + ky * kw + kx;
                             const std::size_t xi =
-                                static_cast<std::size_t>(ic) * h * width +
-                                iy * width + ix;
+                                static_cast<std::size_t>(ic) * h * width + iy * width + ix;
                             sum += w[wi] * x[xi];
                         }
                     }
                 }
-                y[static_cast<std::size_t>(o) * out_h * out_w +
-                  oy * out_w + ox] = sum;
+                y[static_cast<std::size_t>(o) * out_h * out_w + oy * out_w + ox] = sum;
             }
         }
     }
@@ -73,22 +69,19 @@ Tensor maxpool2d(const Tensor& x, int k) {
                 float best = -std::numeric_limits<float>::infinity();
                 for (int ky = 0; ky < k; ++ky) {
                     for (int kx = 0; kx < k; ++kx) {
-                        const std::size_t xi =
-                            static_cast<std::size_t>(ic) * h * width +
-                            (oy * k + ky) * width + (ox * k + kx);
+                        const std::size_t xi = static_cast<std::size_t>(ic) * h * width +
+                                               (oy * k + ky) * width + (ox * k + kx);
                         best = std::max(best, x[xi]);
                     }
                 }
-                y[static_cast<std::size_t>(ic) * out_h * out_w +
-                  oy * out_w + ox] = best;
+                y[static_cast<std::size_t>(ic) * out_h * out_w + oy * out_w + ox] = best;
             }
         }
     }
     return y;
 }
 
-std::vector<float> gemv(const Tensor& w, const Tensor& b,
-                        const std::vector<float>& x) {
+std::vector<float> gemv(const Tensor& w, const Tensor& b, const std::vector<float>& x) {
     const std::size_t out = w.shape()[0];
     const std::size_t in = w.shape()[1];
     if (x.size() != in) throw std::runtime_error("engine: linear shape mismatch");
@@ -110,9 +103,9 @@ bool Engine::load(const std::string& path) {
         std::unordered_map<std::string, Tensor> params;
         for (const auto& named : tensors) params[named.name] = named.tensor;
 
-        const std::set<std::string> required = {
-            "conv1.weight", "conv1.bias", "conv2.weight", "conv2.bias",
-            "fc1.weight", "fc1.bias", "fc2.weight", "fc2.bias"};
+        const std::set<std::string> required = {"conv1.weight", "conv1.bias", "conv2.weight",
+                                                "conv2.bias",   "fc1.weight", "fc1.bias",
+                                                "fc2.weight",   "fc2.bias"};
         for (const auto& key : required) {
             if (params.find(key) == params.end()) {
                 throw std::runtime_error("engine: missing parameter " + key);

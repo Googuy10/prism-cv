@@ -20,9 +20,7 @@ from .. import _C
 
 def box_cxcywh_to_xyxy(boxes: torch.Tensor) -> torch.Tensor:
     cx, cy, w, h = boxes.unbind(-1)
-    return torch.stack(
-        [cx - 0.5 * w, cy - 0.5 * h, cx + 0.5 * w, cy + 0.5 * h], dim=-1
-    )
+    return torch.stack([cx - 0.5 * w, cy - 0.5 * h, cx + 0.5 * w, cy + 0.5 * h], dim=-1)
 
 
 def box_iou(boxes1: torch.Tensor, boxes2: torch.Tensor, eps: float = 1e-6):
@@ -144,9 +142,7 @@ class HungarianMatcher(nn.Module):
             box_cxcywh_to_xyxy(target_boxes),
         )
         total = (
-            self.cost_class * cost_class
-            + self.cost_bbox * cost_bbox
-            + self.cost_giou * cost_giou
+            self.cost_class * cost_class + self.cost_bbox * cost_bbox + self.cost_giou * cost_giou
         )
         matrix = total.cpu().numpy()
 
@@ -157,12 +153,11 @@ class HungarianMatcher(nn.Module):
             if count == 0:
                 indices.append(([], []))
             else:
-                submatrix = matrix[row_offset : row_offset + num_queries,
-                                   col_offset : col_offset + count]
+                submatrix = matrix[
+                    row_offset : row_offset + num_queries, col_offset : col_offset + count
+                ]
                 matches = _solve_assignment(submatrix)
-                indices.append(
-                    ([m[0] for m in matches], [m[1] for m in matches])
-                )
+                indices.append(([m[0] for m in matches], [m[1] for m in matches]))
             row_offset += num_queries
             col_offset += count
         return indices
@@ -202,16 +197,12 @@ class SetCriterion(nn.Module):
                 src = torch.as_tensor(source, dtype=torch.long, device=device)
                 tgt = torch.as_tensor(target, dtype=torch.long, device=device)
                 cls_target[src] = labels[tgt]
-            accumulated["ce"] = accumulated["ce"] + F.cross_entropy(
-                batch_logits, cls_target
-            )
+            accumulated["ce"] = accumulated["ce"] + F.cross_entropy(batch_logits, cls_target)
 
             if source:
                 predicted = box_cxcywh_to_xyxy(batch_boxes[src])
                 reference = box_cxcywh_to_xyxy(gt_boxes[tgt])
-                accumulated["bbox"] = accumulated["bbox"] + F.l1_loss(
-                    predicted, reference
-                )
+                accumulated["bbox"] = accumulated["bbox"] + F.l1_loss(predicted, reference)
                 overlap = generalized_box_iou(predicted, reference).diag().mean()
                 accumulated["giou"] = accumulated["giou"] + (1.0 - overlap)
 

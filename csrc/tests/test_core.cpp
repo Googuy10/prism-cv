@@ -19,25 +19,23 @@ int failures = 0;
 
 std::size_t tensor_size(const std::vector<std::size_t>& shape);
 
-#define CHECK(condition)                                                        \
-    do {                                                                        \
-        if (!(condition)) {                                                     \
-            std::cerr << "FAIL " << __FILE__ << ':' << __LINE__ << ": "         \
-                      << #condition << '\n';                                    \
-            ++failures;                                                         \
-        }                                                                       \
+#define CHECK(condition)                                                                       \
+    do {                                                                                       \
+        if (!(condition)) {                                                                    \
+            std::cerr << "FAIL " << __FILE__ << ':' << __LINE__ << ": " << #condition << '\n'; \
+            ++failures;                                                                        \
+        }                                                                                      \
     } while (false)
 
-#define CHECK_NEAR(a, b, eps)                                                   \
-    do {                                                                        \
-        const double va = static_cast<double>(a);                              \
-        const double vb = static_cast<double>(b);                              \
-        if (std::abs(va - vb) > (eps)) {                                        \
-            std::cerr << "FAIL " << __FILE__ << ':' << __LINE__ << ": "         \
-                      << #a << " = " << va << " but " << #b << " = " << vb     \
-                      << '\n';                                                  \
-            ++failures;                                                         \
-        }                                                                       \
+#define CHECK_NEAR(a, b, eps)                                                                \
+    do {                                                                                     \
+        const double va = static_cast<double>(a);                                            \
+        const double vb = static_cast<double>(b);                                            \
+        if (std::abs(va - vb) > (eps)) {                                                     \
+            std::cerr << "FAIL " << __FILE__ << ':' << __LINE__ << ": " << #a << " = " << va \
+                      << " but " << #b << " = " << vb << '\n';                               \
+            ++failures;                                                                      \
+        }                                                                                    \
     } while (false)
 
 double brute_force_min(const std::vector<double>& costs, std::size_t n) {
@@ -165,14 +163,10 @@ void test_weights_and_engine() {
         return prism::Tensor(shape, data);
     };
     std::vector<prism::NamedTensor> model = {
-        {"conv1.weight", random_tensor({16, 3, 3, 3})},
-        {"conv1.bias", random_tensor({16})},
-        {"conv2.weight", random_tensor({32, 16, 3, 3})},
-        {"conv2.bias", random_tensor({32})},
-        {"fc1.weight", random_tensor({64, 2048})},
-        {"fc1.bias", random_tensor({64})},
-        {"fc2.weight", random_tensor({10, 64})},
-        {"fc2.bias", random_tensor({10})},
+        {"conv1.weight", random_tensor({16, 3, 3, 3})},  {"conv1.bias", random_tensor({16})},
+        {"conv2.weight", random_tensor({32, 16, 3, 3})}, {"conv2.bias", random_tensor({32})},
+        {"fc1.weight", random_tensor({64, 2048})},       {"fc1.bias", random_tensor({64})},
+        {"fc2.weight", random_tensor({10, 64})},         {"fc2.bias", random_tensor({10})},
     };
     prism::save_weights(path, model);
     CHECK(engine.load(path));
@@ -194,8 +188,7 @@ int main() {
     test_ops();
     test_weights_and_engine();
     if (failures == 0) {
-        std::cout << "prism core: all tests passed (backend=" << prism::simd_backend()
-                  << ")\n";
+        std::cout << "prism core: all tests passed (backend=" << prism::simd_backend() << ")\n";
         return 0;
     }
     std::cerr << "prism core: " << failures << " failure(s)\n";

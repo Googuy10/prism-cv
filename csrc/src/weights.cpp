@@ -29,8 +29,7 @@ std::uint32_t read_u32(std::istream& is) {
     std::array<unsigned char, 4> bytes{};
     is.read(reinterpret_cast<char*>(bytes.data()), bytes.size());
     if (!is) throw std::runtime_error("weights: unexpected end of file");
-    return static_cast<std::uint32_t>(bytes[0]) |
-           (static_cast<std::uint32_t>(bytes[1]) << 8) |
+    return static_cast<std::uint32_t>(bytes[0]) | (static_cast<std::uint32_t>(bytes[1]) << 8) |
            (static_cast<std::uint32_t>(bytes[2]) << 16) |
            (static_cast<std::uint32_t>(bytes[3]) << 24);
 }
@@ -62,8 +61,7 @@ std::uint32_t checksum_of(const std::vector<NamedTensor>& tensors) {
 
 }  // namespace
 
-void save_weights(const std::string& path,
-                  const std::vector<NamedTensor>& tensors) {
+void save_weights(const std::string& path, const std::vector<NamedTensor>& tensors) {
     std::ofstream os(path, std::ios::binary);
     if (!os) throw std::runtime_error("weights: cannot open file for writing: " + path);
 
@@ -73,8 +71,7 @@ void save_weights(const std::string& path,
 
     for (const auto& named : tensors) {
         write_u32(os, static_cast<std::uint32_t>(named.name.size()));
-        os.write(named.name.data(),
-                 static_cast<std::streamsize>(named.name.size()));
+        os.write(named.name.data(), static_cast<std::streamsize>(named.name.size()));
         write_u32(os, static_cast<std::uint32_t>(named.tensor.ndim()));
         for (const std::size_t dim : named.tensor.shape()) {
             write_u32(os, static_cast<std::uint32_t>(dim));

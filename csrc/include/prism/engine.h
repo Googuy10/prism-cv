@@ -15,7 +15,7 @@ namespace prism {
 /// Only the parameters are loaded from disk, which keeps the weight format
 /// simple while still exercising real serialization and numeric kernels.
 class Engine {
-public:
+   public:
     /// Load parameters from a Prism weight file. On failure returns false and
     /// stores a diagnostic message in last_error().
     bool load(const std::string& path);
@@ -24,11 +24,15 @@ public:
     /// Throws std::runtime_error if the engine is not loaded or shape is wrong.
     std::vector<float> predict(const std::vector<float>& chw) const;
 
-    const std::string& last_error() const noexcept { return error_; }
-    bool loaded() const noexcept { return loaded_; }
+    const std::string& last_error() const noexcept {
+        return error_;
+    }
+    bool loaded() const noexcept {
+        return loaded_;
+    }
     std::vector<std::string> parameter_names() const;
 
-private:
+   private:
     std::unordered_map<std::string, Tensor> params_;
     std::string error_;
     bool loaded_ = false;

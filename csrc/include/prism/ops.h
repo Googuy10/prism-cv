@@ -10,8 +10,7 @@ void sigmoid(const float* src, float* dst, std::size_t n);
 
 /// Row-wise softmax of a row-major (rows x cols) matrix. Subtracting the row
 /// maximum keeps the operation numerically stable for large logits.
-void softmax_rows(const float* src, float* dst, std::size_t rows,
-                  std::size_t cols);
+void softmax_rows(const float* src, float* dst, std::size_t rows, std::size_t cols);
 
 /// Indices of the `k` largest entries, in descending value order. Implemented
 /// with a bounded min-heap: O(n log k) time and O(k) extra memory.
@@ -26,13 +25,13 @@ float giou(const float* a, const float* b);
 
 /// Pairwise IoU matrix between `na` boxes in `a` and `nb` boxes in `b`.
 /// `out` must hold na*nb floats. AVX2 is used when available at build time.
-void iou_matrix(const float* a, std::size_t na, const float* b,
-                std::size_t nb, float* out, bool generalized = false);
+void iou_matrix(const float* a, std::size_t na, const float* b, std::size_t nb, float* out,
+                bool generalized = false);
 
 /// Greedy non-maximum suppression. Returns kept indices in descending score
 /// order. Boxes are (x1, y1, x2, y2); the input order is irrelevant.
-std::vector<std::size_t> nms(const float* boxes, const float* scores,
-                             std::size_t n, float threshold);
+std::vector<std::size_t> nms(const float* boxes, const float* scores, std::size_t n,
+                             float threshold);
 
 /// Human-readable name of the SIMD backend selected at compile time.
 const char* simd_backend();

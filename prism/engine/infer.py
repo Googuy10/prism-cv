@@ -24,9 +24,7 @@ class NativeTinyEngine:
         self._weight_path = str(weight_path)
         self._engine = _C.Engine()
         if not self._engine.load(self._weight_path):
-            raise RuntimeError(
-                f"failed to load {self._weight_path}: {self._engine.last_error()}"
-            )
+            raise RuntimeError(f"failed to load {self._weight_path}: {self._engine.last_error()}")
 
     @property
     def loaded(self) -> bool:

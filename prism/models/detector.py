@@ -79,15 +79,11 @@ class PositionAwareDecoderLayer(nn.Module):
         q_with_pos = query + query_pos
         k_with_pos = memory + memory_pos
 
-        attended = self.self_attn(
-            q_with_pos, q_with_pos, query, need_weights=False
-        )[0]
+        attended = self.self_attn(q_with_pos, q_with_pos, query, need_weights=False)[0]
         query = self.norm_self(query + attended)
 
         q_with_pos = query + query_pos
-        attended = self.cross_attn(
-            q_with_pos, k_with_pos, memory, need_weights=False
-        )[0]
+        attended = self.cross_attn(q_with_pos, k_with_pos, memory, need_weights=False)[0]
         query = self.norm_cross(query + attended)
         return self.norm_ffn(query + self.ffn(query))
 
@@ -159,9 +155,7 @@ class PrismDetector(nn.Module):
     def __init__(self, num_classes: int = 20, width_mult: float = 1.0) -> None:
         super().__init__()
         self.backbone = ResNetTiny(width_mult=width_mult)
-        self.head = SetPredictionHead(
-            self.backbone.out_channels[-1], num_classes=num_classes
-        )
+        self.head = SetPredictionHead(self.backbone.out_channels[-1], num_classes=num_classes)
         self.num_classes = num_classes
 
     def forward(self, images):

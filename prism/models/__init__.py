@@ -1,5 +1,5 @@
 from .backbone import ConvNormAct, ResidualBlock, ResNetTiny, Stage
-from .detector import PrismDetector, PositionAwareDecoderLayer, SetPredictionHead, build_2d_sincos
+from .detector import PositionAwareDecoderLayer, PrismDetector, SetPredictionHead, build_2d_sincos
 from .loss import HungarianMatcher, SetCriterion, generalized_box_iou
 from .tiny import TinyNet
 

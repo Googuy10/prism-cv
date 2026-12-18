@@ -6,11 +6,9 @@
 
 namespace prism {
 
-Tensor::Tensor(std::vector<std::size_t> shape)
-    : shape_(std::move(shape)) {
-    const std::size_t count =
-        std::accumulate(shape_.begin(), shape_.end(), std::size_t{1},
-                        std::multiplies<std::size_t>{});
+Tensor::Tensor(std::vector<std::size_t> shape) : shape_(std::move(shape)) {
+    const std::size_t count = std::accumulate(shape_.begin(), shape_.end(), std::size_t{1},
+                                              std::multiplies<std::size_t>{});
     data_.resize(count, 0.0f);
 }
 
@@ -42,9 +40,8 @@ const float& Tensor::at(std::initializer_list<std::size_t> indices) const {
 }
 
 bool Tensor::valid() const noexcept {
-    const std::size_t count =
-        std::accumulate(shape_.begin(), shape_.end(), std::size_t{1},
-                        std::multiplies<std::size_t>{});
+    const std::size_t count = std::accumulate(shape_.begin(), shape_.end(), std::size_t{1},
+                                              std::multiplies<std::size_t>{});
     return count == data_.size();
 }
 

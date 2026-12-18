@@ -74,17 +74,13 @@ def color_jitter(
         result *= generator.uniform(1 - brightness, 1 + brightness)
     if contrast > 0:
         mean = result.mean(axis=(0, 1), keepdims=True)
-        result = (result - mean) * generator.uniform(
-            1 - contrast, 1 + contrast
-        ) + mean
+        result = (result - mean) * generator.uniform(1 - contrast, 1 + contrast) + mean
     result = np.clip(result, 0, 255).astype(np.uint8)
 
     if saturation > 0 and cv2 is not None:
         hsv = cv2.cvtColor(result, cv2.COLOR_BGR2HSV).astype(np.float32)
         hsv[:, :, 1] *= generator.uniform(1 - saturation, 1 + saturation)
-        result = cv2.cvtColor(
-            np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR
-        )
+        result = cv2.cvtColor(np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR)
     return result
 
 

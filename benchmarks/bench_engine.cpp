@@ -25,8 +25,8 @@ int main(int argc, char** argv) {
         const auto logits = engine.predict(input);
         if (logits.empty()) return 1;
     }
-    const auto elapsed = std::chrono::duration<double, std::milli>(
-        std::chrono::steady_clock::now() - start);
+    const auto elapsed =
+        std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start);
 
     std::cout << "iterations   : " << kIterations << '\n'
               << "total        : " << elapsed.count() << " ms\n"

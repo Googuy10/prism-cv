@@ -15,8 +15,7 @@ constexpr double kInf = std::numeric_limits<double>::infinity();
 // unmatched. `u`/`v` are the row/column dual variables (potentials). The
 // implementation follows the classic shortest augmenting-path formulation:
 // for each row we grow an alternating tree until a free column is reached.
-std::vector<std::size_t> kuhn_munkres(const double* a, std::size_t n,
-                                      std::size_t m) {
+std::vector<std::size_t> kuhn_munkres(const double* a, std::size_t n, std::size_t m) {
     std::vector<double> u(n + 1, 0.0), v(m + 1, 0.0);
     std::vector<std::size_t> p(m + 1, 0), way(m + 1, 0);
 
@@ -68,8 +67,7 @@ std::vector<std::size_t> kuhn_munkres(const double* a, std::size_t n,
 
 }  // namespace
 
-std::vector<Match> hungarian_match(const double* costs, std::size_t rows,
-                                   std::size_t cols) {
+std::vector<Match> hungarian_match(const double* costs, std::size_t rows, std::size_t cols) {
     if (rows == 0 || cols == 0) return {};
     if (costs == nullptr) {
         throw std::invalid_argument("hungarian_match: null cost matrix");
@@ -111,8 +109,7 @@ std::vector<Match> hungarian_match(const double* costs, std::size_t rows,
             if (p[c] != 0) {
                 const std::size_t r = p[c] - 1;  // original column
                 const std::size_t orig_row = c - 1;
-                result.push_back({orig_row, r,
-                                  costs[orig_row * cols + r]});
+                result.push_back({orig_row, r, costs[orig_row * cols + r]});
             }
         }
     }
@@ -124,8 +121,9 @@ std::vector<Match> hungarian_match(const double* costs, std::size_t rows,
     return result;
 }
 
-std::vector<std::pair<std::size_t, std::size_t>> hungarian_pairs(
-    const double* costs, std::size_t rows, std::size_t cols) {
+std::vector<std::pair<std::size_t, std::size_t>> hungarian_pairs(const double* costs,
+                                                                 std::size_t rows,
+                                                                 std::size_t cols) {
     const auto matches = hungarian_match(costs, rows, cols);
     std::vector<std::pair<std::size_t, std::size_t>> pairs;
     pairs.reserve(matches.size());

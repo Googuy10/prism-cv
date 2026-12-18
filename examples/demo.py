@@ -34,9 +34,7 @@ def main() -> None:
 
     dataset = SyntheticShapes(num_samples=8, image_size=128, seed=5, augment=False)
     image, boxes, labels = dataset.samples[args.index]
-    tensor = torch.from_numpy(
-        dataset.__getitem__(args.index)[0].numpy()[None, ...]
-    )
+    tensor = torch.from_numpy(dataset.__getitem__(args.index)[0].numpy()[None, ...])
 
     with torch.no_grad():
         predictions = model.predict(tensor, threshold=0.5)
@@ -45,9 +43,7 @@ def main() -> None:
     normalized = predictions["boxes"].numpy()
     centers = normalized[:, :2] * np.array([width, height])
     sizes = normalized[:, 2:] * np.array([width, height])
-    pixel_boxes = np.concatenate(
-        [centers - sizes / 2, centers + sizes / 2], axis=1
-    )
+    pixel_boxes = np.concatenate([centers - sizes / 2, centers + sizes / 2], axis=1)
 
     annotated = draw_detections(
         image,
