@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Native artifacts
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+CTestTestfile.cmake
+
+# Data and outputs
+*.prism
+*.onnx
+*.pt
+*.pth
+runs/
+outputs/
+*.mp4
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
